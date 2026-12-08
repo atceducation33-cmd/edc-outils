@@ -150,18 +150,7 @@
       '<p><small>Outil gratuit de L\'École des courtiers (ecoledescourtiers.fr), données : registre national des gels, DG Trésor, Licence Ouverte 2.0. ' +
       'Aide au filtrage, ne remplace pas le dispositif de contrôle interne de l\'organisme.</small></p>';
     var w = window.open('', '_blank');
-    if (!w) {
-      var btn = results.querySelector('.edcg-print');
-      var msg = results.querySelector('.edcg-popup');
-      if (!msg && btn) {
-        msg = document.createElement('p');
-        msg.className = 'edcg-note edcg-popup';
-        msg.setAttribute('role', 'alert');
-        msg.textContent = 'Le rapport n\'a pas pu s\'ouvrir : votre navigateur bloque les fenêtres pop-up. Autorisez-les pour ce site, puis cliquez de nouveau sur « Exporter le rapport (PDF) ».';
-        btn.insertAdjacentElement('afterend', msg);
-      }
-      return;
-    }
+    if (!w) return;
     w.document.write('<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Rapport gel des avoirs</title><style>' +
       'body{font:12px/1.45 system-ui,sans-serif;margin:24px;color:#111}h1{font-size:18px}table{border-collapse:collapse;width:100%}' +
       'th,td{border:1px solid #bbb;padding:6px;text-align:left;vertical-align:top}th{background:#eee}</style></head><body>' + body +

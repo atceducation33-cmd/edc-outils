@@ -22,4 +22,3 @@
 .edcg-note{font-size:13px;color:#4b5c61;margin-top:12px}
 .edcg-print{margin-top:12px}
 @media (max-width:600px){.edcg-table thead{display:none}.edcg-table td{display:block;border:0;padding:4px 0}.edcg-table tr{display:block;border-bottom:1px solid var(--edcg-line);padding:8px 0}}
-.edcg-popup{color:#a3341f;font-weight:600}
