@@ -5,7 +5,7 @@ Usage : python3 prepare_gels.py sortie/gels.json
 Sources : https://gels-avoirs.dgtresor.gouv.fr (Licence Ouverte 2.0)
 Le script échoue (code 1) si le fichier semble anormal, pour ne jamais publier un registre vide.
 """
-import json, re, sys, urllib.request
+import json, os, re, sys, urllib.request
 
 URL = "https://gels-avoirs.dgtresor.gouv.fr/ApiPublic/api/v1/publication/derniere-publication-fichier-json"
 NATURE = {"Personne physique": "P", "Personne morale": "M", "Navire": "N"}
@@ -51,6 +51,7 @@ def main(out):
     if len(entries) < MIN_ENTRIES:
         sys.exit(f"Registre anormal : {len(entries)} entrées seulement")
     payload = {"v": pub["DatePublication"], "e": entries}
+    os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, separators=(",", ":"))
     print(f"{len(entries)} entrées, version {pub['DatePublication']} -> {out}")
