@@ -14,8 +14,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: python3 src/prepare_gels.py docs/data/gels.json
-      - run: cp src/matcher.js src/widget.js src/widget.css docs/
-      - run: node tests/test.js
+      - run: cp src/matcher.js src/widget.js src/widget.css src/finance.js src/usure.js src/hcsf.js src/catnat-core.js src/catnat.js src/outils.css docs/ && cp data/usure.json docs/data/usure.json
+      - run: node tests/test.js && node tests/test-outils.js
       - name: Publier si changement
         run: |
           git config user.name "edc-bot"; git config user.email "edc-bot@users.noreply.github.com"

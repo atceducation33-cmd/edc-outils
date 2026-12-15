@@ -1,0 +1,93 @@
+{
+  "maj": "2026-12-15",
+  "source": "Banque de France, tableaux trimestriels des taux d'usure (avis publiés au Journal officiel)",
+  "page_source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4",
+  "groupes": [
+    {"id": "dci", "libelle": "Prêts aux particuliers relevant de l'article L. 313-1 du Code de la consommation (DCI)", "note": "Inclut les prêts pour travaux de plus de 75 000 € (plus de 100 000 € à compter du 20 novembre 2026)."},
+    {"id": "conso", "libelle": "Crédits à la consommation", "note": "Crédits de trésorerie aux ménages et prêts pour travaux jusqu'à 75 000 € (jusqu'à 100 000 € à compter du 20 novembre 2026)."},
+    {"id": "pm", "libelle": "Prêts aux personnes morales sans activité professionnelle", "note": "Personnes morales n'ayant pas d'activité industrielle, commerciale, artisanale, agricole ou professionnelle non commerciale."},
+    {"id": "pro", "libelle": "Professionnels et entreprises", "note": "Pour ces emprunteurs, le tableau de la Banque de France ne fixe un seuil que pour les découverts en compte."}
+  ],
+  "categories": [
+    {"id": "dci_fixe_10", "groupe": "dci", "libelle": "Taux fixe, durée inférieure à 10 ans"},
+    {"id": "dci_fixe_20", "groupe": "dci", "libelle": "Taux fixe, de 10 ans à moins de 20 ans"},
+    {"id": "dci_fixe_20plus", "groupe": "dci", "libelle": "Taux fixe, 20 ans et plus"},
+    {"id": "dci_variable", "groupe": "dci", "libelle": "Taux variable"},
+    {"id": "dci_relais", "groupe": "dci", "libelle": "Prêts relais"},
+    {"id": "conso_3000", "groupe": "conso", "libelle": "Montant inférieur ou égal à 3 000 €"},
+    {"id": "conso_6000", "groupe": "conso", "libelle": "De plus de 3 000 € à 6 000 €"},
+    {"id": "conso_plus6000", "groupe": "conso", "libelle": "Plus de 6 000 €"},
+    {"id": "conso_loa", "groupe": "conso", "libelle": "Locations avec option d'achat"},
+    {"id": "pm_fixe_2_10", "groupe": "pm", "libelle": "Taux fixe, de 2 ans à moins de 10 ans"},
+    {"id": "pm_fixe_10_20", "groupe": "pm", "libelle": "Taux fixe, de 10 ans à moins de 20 ans"},
+    {"id": "pm_fixe_20plus", "groupe": "pm", "libelle": "Taux fixe, 20 ans et plus"},
+    {"id": "pm_variable", "groupe": "pm", "libelle": "Taux variable, durée initiale supérieure à 2 ans"},
+    {"id": "pm_decouvert", "groupe": "pm", "libelle": "Découverts en compte"},
+    {"id": "pm_court", "groupe": "pm", "libelle": "Autres prêts, durée initiale de 2 ans au plus"},
+    {"id": "pro_decouvert", "groupe": "pro", "libelle": "Découverts en compte"}
+  ],
+  "trimestres": [
+    {
+      "id": "2026T4", "libelle": "4e trimestre 2026", "debut": "2026-10-01", "fin": "2026-12-31", "publication": "2026-09-28",
+      "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4",
+      "note": "Seuil des locations avec option d'achat applicable à compter du 20 novembre 2026.",
+      "effet": {"conso_loa": "2026-11-20"},
+      "seuils": {"dci_fixe_10": 4.09, "dci_fixe_20": 4.68, "dci_fixe_20plus": 5.40, "dci_variable": 5.52, "dci_relais": 6.49,
+        "conso_3000": 23.60, "conso_6000": 15.76, "conso_plus6000": 8.56, "conso_loa": 10.99,
+        "pm_fixe_2_10": 5.96, "pm_fixe_10_20": 5.93, "pm_fixe_20plus": 5.83, "pm_variable": 6.17, "pm_decouvert": 19.08, "pm_court": 6.79,
+        "pro_decouvert": 19.08},
+      "tem": {"dci_fixe_10": 3.07, "dci_fixe_20": 3.51, "dci_fixe_20plus": 4.05, "dci_variable": 4.14, "dci_relais": 4.87,
+        "conso_3000": 17.70, "conso_6000": 11.82, "conso_plus6000": 6.42, "conso_loa": 8.24,
+        "pm_fixe_2_10": 4.47, "pm_fixe_10_20": 4.45, "pm_fixe_20plus": 4.37, "pm_variable": 4.63, "pm_decouvert": 14.31, "pm_court": 5.09,
+        "pro_decouvert": 14.31}
+    },
+    {
+      "id": "2026T3", "libelle": "3e trimestre 2026", "debut": "2026-07-01", "fin": "2026-09-30",
+      "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q3",
+      "seuils": {"dci_fixe_10": 4.07, "dci_fixe_20": 4.57, "dci_fixe_20plus": 5.29, "dci_variable": 5.28, "dci_relais": 6.39,
+        "conso_3000": 23.53, "conso_6000": 15.67, "conso_plus6000": 8.56,
+        "pm_fixe_2_10": 5.76, "pm_fixe_10_20": 5.72, "pm_fixe_20plus": 5.73, "pm_variable": 5.80, "pm_decouvert": 19.00, "pm_court": 6.29,
+        "pro_decouvert": 19.00},
+      "tem": {"dci_fixe_10": 3.05, "dci_fixe_20": 3.43, "dci_fixe_20plus": 3.97, "dci_variable": 3.96, "dci_relais": 4.79,
+        "conso_3000": 17.65, "conso_6000": 11.75, "conso_plus6000": 6.42,
+        "pm_fixe_2_10": 4.32, "pm_fixe_10_20": 4.29, "pm_fixe_20plus": 4.30, "pm_variable": 4.35, "pm_decouvert": 14.25, "pm_court": 4.72,
+        "pro_decouvert": 14.25}
+    },
+    {
+      "id": "2026T2", "libelle": "2e trimestre 2026", "debut": "2026-04-01", "fin": "2026-06-30",
+      "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q2",
+      "seuils": {"dci_fixe_10": 4.00, "dci_fixe_20": 4.48, "dci_fixe_20plus": 5.19, "dci_variable": 5.00, "dci_relais": 6.20,
+        "conso_3000": 23.52, "conso_6000": 15.73, "conso_plus6000": 8.61,
+        "pm_fixe_2_10": 5.63, "pm_fixe_10_20": 5.63, "pm_fixe_20plus": 5.64, "pm_variable": 5.75, "pm_decouvert": 19.05, "pm_court": 6.04,
+        "pro_decouvert": 19.05},
+      "tem": {"dci_fixe_10": 3.00, "dci_fixe_20": 3.36, "dci_fixe_20plus": 3.89, "dci_variable": 3.75, "dci_relais": 4.65,
+        "conso_3000": 17.64, "conso_6000": 11.80, "conso_plus6000": 6.46,
+        "pm_fixe_2_10": 4.22, "pm_fixe_10_20": 4.22, "pm_fixe_20plus": 4.23, "pm_variable": 4.31, "pm_decouvert": 14.29, "pm_court": 4.53,
+        "pro_decouvert": 14.29}
+    },
+    {
+      "id": "2026T1", "libelle": "1er trimestre 2026", "debut": "2026-01-01", "fin": "2026-03-31",
+      "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q1",
+      "seuils": {"dci_fixe_10": 4.12, "dci_fixe_20": 4.59, "dci_fixe_20plus": 5.13, "dci_variable": 4.99, "dci_relais": 6.15,
+        "conso_3000": 23.56, "conso_6000": 15.87, "conso_plus6000": 8.67,
+        "pm_fixe_2_10": 5.63, "pm_fixe_10_20": 5.73, "pm_fixe_20plus": 5.73, "pm_variable": 5.73, "pm_decouvert": 18.97, "pm_court": 6.16,
+        "pro_decouvert": 18.97},
+      "tem": {"dci_fixe_10": 3.09, "dci_fixe_20": 3.44, "dci_fixe_20plus": 3.85, "dci_variable": 3.74, "dci_relais": 4.61,
+        "conso_3000": 17.67, "conso_6000": 11.90, "conso_plus6000": 6.50,
+        "pm_fixe_2_10": 4.22, "pm_fixe_10_20": 4.30, "pm_fixe_20plus": 4.30, "pm_variable": 4.30, "pm_decouvert": 14.23, "pm_court": 4.62,
+        "pro_decouvert": 14.23}
+    },
+    {
+      "id": "2025T4", "libelle": "4e trimestre 2025", "debut": "2025-10-01", "fin": "2025-12-31",
+      "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2025-q4",
+      "seuils": {"dci_fixe_10": 4.23, "dci_fixe_20": 4.71, "dci_fixe_20plus": 5.09, "dci_variable": 5.25, "dci_relais": 6.21,
+        "conso_3000": 23.49, "conso_6000": 15.71, "conso_plus6000": 8.73,
+        "pm_fixe_2_10": 5.60, "pm_fixe_10_20": 5.76, "pm_fixe_20plus": 5.73, "pm_variable": 5.81, "pm_decouvert": 18.88, "pm_court": 6.28,
+        "pro_decouvert": 18.88},
+      "tem": {"dci_fixe_10": 3.17, "dci_fixe_20": 3.53, "dci_fixe_20plus": 3.82, "dci_variable": 3.94, "dci_relais": 4.66,
+        "conso_3000": 17.62, "conso_6000": 11.78, "conso_plus6000": 6.55,
+        "pm_fixe_2_10": 4.20, "pm_fixe_10_20": 4.32, "pm_fixe_20plus": 4.30, "pm_variable": 4.36, "pm_decouvert": 14.16, "pm_court": 4.71,
+        "pro_decouvert": 14.16}
+    }
+  ]
+}
