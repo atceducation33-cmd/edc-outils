@@ -19,7 +19,14 @@
     return e;
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' }); }
+  var NB = '\u00a0';
+  function dateLongue(iso) { var d = new Date(iso); return isNaN(d) ? iso : d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' }); }
+  function heure(iso) {
+    var d = new Date(iso); if (isNaN(d)) return '';
+    var p = {}; new Intl.DateTimeFormat('fr-FR', { hour: 'numeric', minute: '2-digit', timeZone: 'Europe/Paris' }).formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    return String(+p.hour) + NB + 'h' + NB + p.minute;
+  }
+  function fmtDate(iso) { var d = new Date(iso); return isNaN(d) ? iso : dateLongue(iso) + ' à ' + heure(iso); }
   function track(name, params) { try { (window.dataLayer = window.dataLayer || []).push(Object.assign({ event: name }, params || {})); } catch (e) {} }
 
   root.classList.add('edcg');
@@ -60,11 +67,28 @@
     document.body.appendChild(a); a.click(); a.remove();
   });
 
-  fetch(SRC, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (data) {
+  var STATUT = root.getAttribute('data-statut') || SRC.replace(/[^\/]*$/, 'gels-statut.json');
+  var panne = null;
+  Promise.all([
+    fetch(SRC, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    fetch(STATUT, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })
+  ])
+    .then(function (res) {
+      var data = res[0], etat = res[1];
       index = M.buildIndex(data);
-      status.innerHTML = 'Registre national des gels chargé : <strong>' + data.e.length.toLocaleString('fr-FR') +
-        '</strong> personnes, entités et navires. Version publiée par la DG Trésor le <strong>' + esc(fmtDate(data.v)) + '</strong>.';
+      var nb = data.e.length.toLocaleString('fr-FR');
+      if (etat && etat.echec_depuis) {
+        panne = etat.echec_depuis;
+        status.classList.add('edcg-alerte');
+        status.innerHTML = '<strong>Le registre de la DG Trésor ne répond plus depuis le ' + esc(dateLongue(panne)) + '.</strong> ' +
+          'Les contrôles portent sur sa dernière version, publiée le ' + esc(fmtDate(data.v)) + ' (' + nb + ' personnes, entités et navires)' + NB +
+          ': les mesures adoptées depuis n\'y figurent pas. Vérifiez aussi la ' +
+          '<a href="https://www.sanctionsmap.eu/" target="_blank" rel="noopener">liste de l\'Union européenne</a> et la ' +
+          '<a href="https://scsanctions.un.org/search" target="_blank" rel="noopener">liste du Conseil de sécurité de l\'ONU</a>.';
+      } else {
+        status.innerHTML = 'Registre national des gels chargé' + NB + ': <strong>' + nb +
+          '</strong> personnes, entités et navires. Version publiée par la DG Trésor le <strong>' + esc(fmtDate(data.v)) + '</strong>.';
+      }
       form.querySelector('button').disabled = false; file.disabled = false;
     })
     .catch(function () {
@@ -139,6 +163,7 @@
     var rows = lastRun.rows;
     var body = '<h1>Rapport de contrôle : registre national des gels</h1>' +
       '<p>Date du contrôle : ' + esc(lastRun.at.toLocaleString('fr-FR')) + '<br>Version du registre (DG Trésor) : ' + esc(fmtDate(index.version)) +
+      (panne ? '<br><strong>Registre de la DG Trésor injoignable depuis le ' + esc(dateLongue(panne)) + ' : les mesures adoptées depuis ne sont pas couvertes par ce contrôle.</strong>' : '') +
       (lastRun.fichier ? '<br>Fichier contrôlé : ' + esc(lastRun.fichier) : '') +
       '<br>Méthode : rapprochement approché (sans accents, ordre des mots indifférent, alias et translittérations), seuil « à vérifier » 90 %, « forte » 93 %.</p>' +
       '<table><thead><tr><th>Client</th><th>Résultat</th><th>Correspondances</th></tr></thead><tbody>' +

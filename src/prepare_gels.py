@@ -5,7 +5,7 @@ Usage : python3 prepare_gels.py sortie/gels.json
 Sources : https://gels-avoirs.dgtresor.gouv.fr (Licence Ouverte 2.0)
 Le script échoue (code 1) si le fichier semble anormal, pour ne jamais publier un registre vide.
 """
-import json, os, re, sys, urllib.request
+import datetime, json, os, re, sys, urllib.request
 
 URL = "https://gels-avoirs.dgtresor.gouv.fr/ApiPublic/api/v1/publication/derniere-publication-fichier-json"
 NATURE = {"Personne physique": "P", "Personne morale": "M", "Navire": "N"}
@@ -42,14 +42,39 @@ def slim(entry):
     }
 
 
+def statut(out, erreur):
+    """Fichier d'état lu par le widget : date du premier échec de téléchargement (null si tout va bien).
+    Il ne change qu'au début et à la fin d'une panne, pour ne pas créer un commit à chaque passage."""
+    chemin = os.path.join(os.path.dirname(out) or ".", "gels-statut.json")
+    try:
+        with open(chemin, encoding="utf-8") as f:
+            etat = json.load(f)
+    except (OSError, ValueError):
+        etat = {}
+    if erreur:
+        if not etat.get("echec_depuis"):
+            etat["echec_depuis"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        etat["derniere_erreur"] = str(erreur)[:200]
+    else:
+        etat = {"echec_depuis": None, "derniere_erreur": None}
+    with open(chemin, "w", encoding="utf-8") as f:
+        json.dump(etat, f, ensure_ascii=False)
+
+
 def main(out):
-    req = urllib.request.Request(URL, headers={"User-Agent": "edc-outils/1.0"})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        data = json.load(r)
-    pub = data["Publications"]
-    entries = [slim(e) for e in pub["PublicationDetail"]]
-    if len(entries) < MIN_ENTRIES:
-        sys.exit(f"Registre anormal : {len(entries)} entrées seulement")
+    try:
+        req = urllib.request.Request(URL, headers={"User-Agent": "edc-outils/1.0"})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            data = json.load(r)
+        pub = data["Publications"]
+        entries = [slim(e) for e in pub["PublicationDetail"]]
+        if len(entries) < MIN_ENTRIES:
+            raise ValueError(f"Registre anormal : {len(entries)} entrées seulement")
+    except Exception as e:  # registre injoignable ou anormal : on garde la version précédente
+        statut(out, e)
+        print(f"Échec du téléchargement, registre précédent conservé : {e}")
+        return
+    statut(out, None)
     payload = {"v": pub["DatePublication"], "e": entries}
     os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
