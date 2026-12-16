@@ -52,9 +52,9 @@ def statut(out, erreur):
     except (OSError, ValueError):
         etat = {}
     if erreur:
-        if not etat.get("echec_depuis"):
-            etat["echec_depuis"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        etat["derniere_erreur"] = str(erreur)[:200]
+        if not etat.get("echec_depuis"):  # début de panne : on note la date et la cause, une seule fois
+            etat = {"echec_depuis": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                    "derniere_erreur": str(erreur)[:200]}
     else:
         etat = {"echec_depuis": None, "derniere_erreur": None}
     with open(chemin, "w", encoding="utf-8") as f:
