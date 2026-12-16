@@ -20,4 +20,62 @@ t('CSV ; avec en-têtes FR', () => { const r = M.parseCSV('﻿Nom;Prénom;Date d
 t('CSV , guillemets', () => { const r = M.parseCSV('name,first name\n"Al Zawahiri, Ayman",x\n'); assert.equal(r[0].nom, 'Al Zawahiri, Ayman'); });
 t('un mot du registre ne sert qu une fois', () => assert.equal(M.search(idx, {nom:'Shilkin', prenom:'Shilkin'}).filter(r=>r.niveau==='forte').length, 0));
 t('nom partiel = à vérifier, pas forte', () => { const r = top({nom:'Trabelsi', prenom:'Mohamed'}); assert.equal(r.niveau, 'a_verifier'); });
-console.log(`${n} tests OK`);
+// (le total est affiché après le test Excel, asynchrone)
+
+/* ---------- Contrôle v2 ---------- */
+const C = (q) => M.controle(idx, q);
+const hit = (q, id) => C(q).resultats.find((r) => r.id === id);
+t('v2 nom exact + prénom = forte', () => { const r = C({ nom: 'Vicat', prenom: 'Romain' }); assert.equal(r.niveau, 'forte'); assert.equal(r.resultats[0].id, 8685); });
+t('v2 nom complet dans un seul champ', () => assert.equal(hit({ nom: 'Romain Vicat' }, 8685).niveau, 'forte'));
+t('v2 nom et prénom inversés', () => { const h = hit({ nom: 'Romain', prenom: 'Vicat' }, 8685); assert.equal(h.niveau, 'forte'); assert.ok(h.inverse); });
+t('v2 faute de frappe', () => assert.equal(hit({ nom: 'Shevchenko', prenom: 'Dmitri' }, 8930).niveau, 'forte'));
+t('v2 accents et casse', () => assert.equal(hit({ nom: 'trabelsi', prenom: 'Néfissa' }, 1007).niveau, 'forte'));
+t('v2 alias translittéré', () => assert.equal(hit({ nom: 'Zawahari', prenom: 'Ayman' }, 2824).niveau, 'forte'));
+t('v2 cyrillique', () => assert.equal(hit({ nom: 'ШИЛКИН', prenom: 'Григорий' }, 4240).niveau, 'forte'));
+t('v2 un patronyme ne vaut pas prénom', () => { const r = C({ nom: 'Shilkin', prenom: 'Vladimir' }); assert.equal(r.niveau, 'aucune'); assert.equal(r.proches[0].id, 4240); });
+t('v2 prénom du père (Ben Mohamed) = à vérifier', () => assert.equal(C({ nom: 'Trabelsi', prenom: 'Mohamed' }).niveau, 'a_verifier'));
+t('v2 date identique', () => { const h = hit({ nom: 'Vicat', prenom: 'Romain', naissance: '03/05/1989' }, 8685); assert.equal(h.niveau, 'forte'); assert.equal(h.comparaison.naissance.etat, 'identique'); });
+t('v2 date différente = à vérifier, jamais écartée', () => { const h = hit({ nom: 'Vicat', prenom: 'Romain', naissance: '03/05/1950' }, 8685); assert.equal(h.niveau, 'a_verifier'); assert.match(h.motif, /date de naissance différente/); });
+t('v2 même année seulement', () => { const h = hit({ nom: 'Vicat', prenom: 'Romain', naissance: '1989' }, 8685); assert.equal(h.niveau, 'forte'); assert.deepEqual(h.comparaison.naissance, { etat: 'compatible', niveau: 'annee' }); });
+t('v2 un 1er janvier au registre ne vaut que l année', () => assert.equal(hit({ nom: 'Hasan', prenom: 'Malik', naissance: '15/06/1959' }, 2082).comparaison.naissance.etat, 'compatible'));
+t('v2 nationalité différente = à vérifier', () => assert.equal(hit({ nom: 'Shevchenko', prenom: 'Dmitri', nationalite: 'France' }, 8930).niveau, 'a_verifier'));
+t('v2 nationalité en adjectif', () => assert.equal(hit({ nom: 'Shevchenko', prenom: 'Dmitri', nationalite: 'russe' }, 8930).comparaison.nationalite.etat, 'identique'));
+t('v2 entité sans forme juridique', () => assert.equal(hit({ type: 'M', nom: 'Moscow Arms Company' }, 8114).niveau, 'forte'));
+t('v2 entité par alias cyrillique', () => assert.ok(hit({ type: 'M', nom: 'Belavia' }, 3701)));
+t('v2 navire', () => assert.equal(hit({ type: 'M', nom: 'Thae Pyong San' }, 2236).niveau, 'forte'));
+t('v2 une personne ne remonte pas en mode société', () => assert.equal(C({ type: 'M', nom: 'Vicat Romain' }).resultats.length, 0));
+t('v2 nom sans rapport', () => assert.equal(C({ nom: 'Dupont', prenom: 'Marie' }).niveau, 'aucune'));
+t('v2 forme juridique = société', () => { assert.ok(M.semblesSociete('SARL Exemple')); assert.equal(C({ nom: 'Association Sciences et éducation' }).resultats[0].id, 7097); });
+t('dates : formats acceptés', () => {
+  const v = (x) => JSON.stringify(M.parseDate(x));
+  assert.equal(v('07/10/1952'), '{"y":1952,"m":10,"d":7}'); assert.equal(v('7/10/1952'), '{"y":1952,"m":10,"d":7}');
+  assert.equal(v('1952-10-07'), '{"y":1952,"m":10,"d":7}'); assert.equal(v('07.10.1952'), '{"y":1952,"m":10,"d":7}');
+  assert.equal(v('07101952'), '{"y":1952,"m":10,"d":7}'); assert.equal(v('7 octobre 1952'), '{"y":1952,"m":10,"d":7}');
+  assert.equal(v('1er octobre 1952'), '{"y":1952,"m":10,"d":1}'); assert.equal(v('10/1952'), '{"y":1952,"m":10,"d":null}');
+  assert.equal(v('1952'), '{"y":1952,"m":null,"d":null}'); assert.equal(M.parseDate('31/13/1952'), null); assert.equal(M.parseDate('abc'), null);
+  assert.equal(v(19274), '{"y":1952,"m":10,"d":7}');
+});
+t('dates : format d affichage', () => { assert.equal(M.formatDate(M.parseDate('01/10/1952')), '1er octobre 1952'); assert.equal(M.formatDate(M.dateRegistre('1974-09')), 'septembre 1974'); });
+t('pays', () => { assert.equal(M.comparerPays('', ['RUSSIE']).etat, 'non_comparee'); assert.equal(M.comparerPays('Russie', []).etat, 'non_comparee');
+  assert.equal(M.comparerPays('Birmanie', ['BIRMANIE/MYANMAR']).etat, 'identique'); assert.equal(M.comparerPays('Française', ['RUSSIE']).etat, 'differente'); });
+t('CSV : guillemets, retours à la ligne, point-virgule', () => {
+  const rows = M.tableauCSV('﻿Nom;Prénom;Date de naissance\r\n"Al Zawahiri; Ayman";"x";\r\n"Ligne\nsur deux lignes";Paul;01/02/1990\n');
+  assert.equal(rows.length, 3); assert.equal(rows[1][0], 'Al Zawahiri; Ayman'); assert.equal(rows[2][0], 'Ligne\nsur deux lignes');
+});
+t('CSV : encodage Windows (Excel)', () => assert.equal(M.decoderTexte(Buffer.from([0x4e, 0xe9, 0x66, 0x69, 0x73, 0x73, 0x61])), 'Néfissa'));
+t('colonnes : en-têtes reconnues ou lecture par position', () => {
+  const a = M.lignesDepuisTableau([['NOM DE FAMILLE', 'Prénoms', 'Né(e) le', 'Pays'], ['Vicat', 'Romain', '3/5/1989', 'France']]);
+  assert.deepEqual([a.lignes[0].nom, a.lignes[0].prenom, a.lignes[0].naissance, a.lignes[0].nationalite, a.parPosition], ['Vicat', 'Romain', '03/05/1989', 'France', false]);
+  const b = M.lignesDepuisTableau([['Vicat', 'Romain', '03/05/1989']]);
+  assert.ok(b.parPosition); assert.equal(b.lignes[0].ligne, 1); assert.equal(b.lignes[0].prenom, 'Romain');
+});
+(async () => {
+  const fs = require('fs');
+  const rows = await M.lireXlsx(fs.readFileSync(__dirname + '/fixture-clients.xlsx'));
+  const l = M.lignesDepuisTableau(rows).lignes;
+  assert.equal(l.length, 5);
+  assert.deepEqual([l[0].nom, l[0].naissance, l[0].nationalite], ['VICAT', '03/05/1989', 'Française']);
+  assert.equal(l[2].nom, 'SARL Exemple & Fils'); assert.equal(l[3].naissance, '1985'); assert.equal(l[4].prenom, 'Zoë');
+  n++; console.log('ok - Excel : lecture d un .xlsx (dates, textes partagés, accents)');
+  console.log(`${n} tests OK`);
+})().catch((e) => { console.error(e); process.exit(1); });

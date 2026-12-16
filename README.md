@@ -4,8 +4,11 @@ Dépôt des outils gratuits d'ecoledescourtiers.fr : contrôle gel des avoirs, t
 
 | Fichier | Rôle |
 | --- | --- |
-| src/matcher.js | Moteur de rapprochement (aucune dépendance) |
-| src/widget.js, src/widget.css | Interface : recherche unitaire, import CSV, rapport PDF, événements GA4 via dataLayer (sans nom de client) |
+| src/matcher.js | Moteur de rapprochement (aucune dépendance) : `search()` pour l'ancien widget, `controle()` pour la version 2 |
+| src/widget.js, src/widget.css | Ancienne interface (version 1), remplacée par gel.js après la recette |
+| src/gel.js, src/gel.css | Interface version 2 : un client ou un fichier (CSV ou Excel .xlsx), verdict, comparaison champ par champ, décision du contrôleur, rapport PDF et export CSV |
+| docs/data/gels-statut.json | État du registre : date du premier échec de téléchargement (`null` quand la DG Trésor répond) |
+| tests/bench-gel.js | Banc d'essai sur le registre complet : rappel et fausses alertes (`node tests/bench-gel.js -v`) |
 | src/prepare_gels.py | Télécharge le registre DG Trésor et produit le JSON allégé (~1,3 Mo) |
 | .github/workflows/gels.yml | Mise à jour automatique 3 fois par jour et publication sur GitHub Pages |
 | tests/test.js, data/fixture.json | 17 tests unitaires (`node tests/test.js`) |
@@ -21,6 +24,34 @@ Dépôt des outils gratuits d'ecoledescourtiers.fr : contrôle gel des avoirs, t
 | docs/usure.html, docs/hcsf.html, docs/catnat.html | Pages de recette non indexées |
 | PAGE-TAUX-USURE.md, PAGE-CAPACITE-EMPRUNT-HCSF.md, PAGE-CATNAT.md | Livrables SEO des pages Webflow (métadonnées, En bref, H2, FAQ, sources, maillage, JSON-LD, prompt d'image, checklist) |
 | FICHES-REUTILISATION-DATAGOUV.md | Organisation et réutilisations data.gouv.fr (gel des avoirs, taux d'usure, catastrophes naturelles) |
+
+## Outil gel des avoirs, version 2 (décembre 2026)
+
+### Intégration Webflow
+Bloc Code Embed de la section `#outil` (le bandeau d'état du registre s'affiche dans le haut de page grâce à `data-bandeau`) :
+```html
+<link rel="stylesheet" href="https://atceducation33-cmd.github.io/edc-outils/gel.css">
+<div id="edc-gel" data-src="https://atceducation33-cmd.github.io/edc-outils/data/gels.json" data-bandeau=".pb-hero-inner"></div>
+<script src="https://atceducation33-cmd.github.io/edc-outils/matcher.js" defer></script>
+<script src="https://atceducation33-cmd.github.io/edc-outils/gel.js" defer></script>
+```
+Page de recette : `docs/gel.html`.
+
+### Méthode de `controle()`
+- Le nom de famille sert d'ancre : sans lui, aucune correspondance. Les prénoms sont comparés à part ; un patronyme (Vladimirovich, Sergeevna) ne vaut pas prénom.
+- Translittérations rapprochées par une forme canonique (Poutine / Putin, Alexandre / Aleksandr, Dmitri / Dmitriy) ; un nom tronqué (Koval / Kovalenko) ou trop différent (Martin / Mardini) est écarté.
+- Date de naissance complète : identique, même année, ou différente. Un 1er janvier au registre ne vaut que l'année (date souvent inconnue). Nationalité comparée si elle est saisie.
+- Niveaux : « forte » (nom et prénom concordants, rien de contraire), « à vérifier » (date ou nationalité différente, prénom partiel, nom seul), « proche » (même nom, prénom différent : affiché replié).
+- Nom et prénom inversés, nom complet saisi d'un bloc, alias et écritures cyrilliques sont pris en compte.
+
+### Banc d'essai (registre du 9 décembre 2026, 8 419 entrées)
+- Rappel sur 300 personnes : 300/300 en saisie exacte, inversée ou d'un bloc ; 283/300 avec une lettre en moins (échecs : noms de 3 ou 4 lettres) ; 207/207 « fortes » avec la date complète, 207/207 en « à vérifier » avec une date différente.
+- Entités : 149/150 retrouvées. Personnes inscrites sans prénom séparé : 100/100.
+- Bruit sur 300 noms français courants : 0 « forte », 1 « à vérifier » (version 1 : 4 fortes, 39 à vérifier). 20 dénominations françaises : 0 alerte.
+- Vitesse : environ 1,5 ms par nom.
+
+### Registre hors ligne
+Si le téléchargement échoue, `prepare_gels.py` garde la version précédente, écrit la date du premier échec dans `docs/data/gels-statut.json` et le workflow reste vert. L'outil affiche alors un bandeau orange (version utilisée, renvoi vers les listes de l'UE et de l'ONU) et le rapport PDF le mentionne. Le bandeau disparaît au premier téléchargement réussi.
 
 ## Pourquoi un relais de données
 Le site de la DG Trésor et data.gouv.fr ne permettent pas au navigateur de charger le registre depuis ecoledescourtiers.fr (blocage CORS, testé le 8/12/2026). Il faut donc une copie hébergée ailleurs, mise à jour automatiquement. Proposition : un dépôt GitHub dédié avec GitHub Pages (gratuit, historique des versions). Alternative : Cloudflare Worker.
