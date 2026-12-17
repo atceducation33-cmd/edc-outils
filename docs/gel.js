@@ -126,11 +126,9 @@
   function afficherStatut(mode) {
     var v = version ? horodatage(version) : '';
     if (mode === 'panne') {
-      bandeau.className = bandeau.className.replace(/eg-statut--\w+(?=\s|$)/, 'eg-statut--panne');
-      bandeau.innerHTML = ICO.horloge + '<p><strong>Le registre de la DG Trésor est hors ligne depuis le ' + dateLongue(panne).replace(/ /g, NB) + '.</strong> ' +
-        'Les contrôles portent sur sa version du ' + v + ' (' + grouper(nbEntrees) + ' personnes, entités et navires)' + NB + ': les mesures publiées depuis n\'y figurent pas. ' +
-        'Vérifiez aussi la <a href="' + LIENS.ue + '" target="_blank" rel="noopener">liste de l\'Union européenne</a> et la ' +
-        '<a href="' + LIENS.onu + '" target="_blank" rel="noopener">liste du Conseil de sécurité de l\'ONU</a>.</p>';
+      // 17/12/2026 : encadré du haut de page retiré pendant la panne (demande de Theo). La date du registre
+      // reste sous le formulaire ; l'alerte reste dans chaque résultat et dans le rapport PDF.
+      bandeau.style.display = 'none';
     } else if (mode === 'ok') {
       bandeau.className = bandeau.className.replace(/eg-statut--\w+(?=\s|$)/, 'eg-statut--ok');
       bandeau.innerHTML = ICO.bouclier.replace('width="22" height="22"', 'width="20" height="20"') + '<p><strong>Registre national des gels du ' + v + '' + NB + ':</strong> ' +
