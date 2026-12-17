@@ -51,7 +51,7 @@ Page de recette : `docs/gel.html`.
 - Vitesse : environ 1,5 ms par nom.
 
 ### Registre hors ligne
-Si le téléchargement échoue, `prepare_gels.py` garde la version précédente, écrit la date du premier échec dans `docs/data/gels-statut.json` et le workflow reste vert. L'outil affiche alors un bandeau orange (version utilisée, renvoi vers les listes de l'UE et de l'ONU) et le rapport PDF le mentionne. Le bandeau disparaît au premier téléchargement réussi.
+Si le téléchargement échoue, `prepare_gels.py` garde la version précédente, écrit la date du premier échec dans `docs/data/gels-statut.json` et le workflow reste vert. Depuis le 17/12/2026, l'encadré du haut de page est masqué pendant la panne (demande de Theo). La date du registre reste affichée sous le formulaire, et l'alerte (renvoi vers les listes de l'UE et de l'ONU) reste dans chaque résultat et dans le rapport PDF : ne pas les retirer tant que le registre est hors ligne.
 
 ## Pourquoi un relais de données
 Le site de la DG Trésor et data.gouv.fr ne permettent pas au navigateur de charger le registre depuis ecoledescourtiers.fr (blocage CORS, testé le 8/12/2026). Il faut donc une copie hébergée ailleurs, mise à jour automatiquement. Proposition : un dépôt GitHub dédié avec GitHub Pages (gratuit, historique des versions). Alternative : Cloudflare Worker.
