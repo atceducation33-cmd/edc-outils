@@ -86,10 +86,11 @@ Un bloc Code Embed par page, sous l'En bref (code complet dans chaque fichier PA
 
 ### Mise à jour trimestrielle des seuils de l'usure
 1. Dans les derniers jours du trimestre, la Banque de France publie la page `https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-AAAA-qN`.
-2. Ajouter en tête de `data/usure.json` > `trimestres` un objet `{ id, debut, fin, publication, source, seuils, tem }` (mêmes clés de catégories), retirer le plus ancien pour garder 5 trimestres, mettre à jour `maj` et `page_source`.
+2. Ajouter en tête de `data/usure.json` > `trimestres` un objet `{ id, debut, fin, publication, source, jo, seuils, tem }` (mêmes clés de catégories ; `jo` = lien de l'avis au Journal officiel), retirer le plus ancien pour garder 5 trimestres, mettre à jour `maj` et `page_source`.
 3. Lancer `node tests/test-outils.js` : le test « seuil = taux effectif moyen + un tiers » détecte une faute de frappe.
 4. Copier dans `docs/data/usure.json` (le workflow le fait aussi) et pousser. Mettre à jour les textes datés des pages (liste dans chaque PAGE-*.md, section 0).
-5. Prochaine échéance : seuils du 1er trimestre 2027, attendus fin décembre 2026.
+5. L'outil change de trimestre à la date de l'internaute : les données peuvent être poussées avant le premier jour du trimestre. Les textes de la page Webflow, eux, se publient ce jour-là.
+6. Prochaine échéance : seuils du 2e trimestre 2027, attendus fin mars 2027.
 
 ### Catastrophes naturelles
 Aucune donnée stockée : le navigateur du visiteur interroge `geo.api.gouv.fr` et l'API Géorisques `api/v1/gaspar/catnat` (CORS ouvert, testé depuis ecoledescourtiers.fr le 15 décembre 2026). Les URL des API sont paramétrables (`data-api-geo`, `data-api-catnat`).

@@ -128,6 +128,13 @@
     return r;
   }
 
+  /* Avis au Journal officiel : celui du trimestre, sinon celui de data.gouv.fr s'il n'est pas d'un trimestre antérieur. */
+  function lienJo(trimestre, entree) {
+    if (trimestre && trimestre.jo) return trimestre.jo;
+    if (!entree || !entree.lienJo || (trimestre && entree.date < trimestre.debut)) return null;
+    return entree.lienJo;
+  }
+
   /* Plafond du crédit à la consommation pour l'usure : 75 000 €, puis 100 000 € à compter du 20 novembre 2026. */
   function plafondConso(dateIso) { return dateIso >= '2026-11-20' ? 100000 : 75000; }
 
@@ -191,6 +198,7 @@
     simulerHcsf: simulerHcsf,
     normaliserDatagouv: normaliserDatagouv,
     entreeDatagouv: entreeDatagouv,
+    lienJo: lienJo,
     plafondConso: plafondConso,
     seuilConsoDatagouv: seuilConsoDatagouv,
     TAUX_EFFORT_MAX: TAUX_EFFORT_MAX

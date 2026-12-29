@@ -161,7 +161,8 @@
         if (m > plafond) return { erreur: 'Au-delà de ' + eur(plafond) + ', un prêt pour travaux suit les seuils des prêts DCI : choisissez « Prêt DCI ».' };
         cat = F.categorieConso(m);
         var tr = F.seuilConsoDatagouv(entree, m, plafond);
-        if (tr) { v = tr.taux; src = 'datagouv'; }
+        /* data.gouv.fr peut être mis à jour après le changement de trimestre : ne pas garder un ancien seuil. */
+        if (tr && (!tri || entree.date >= tri.debut)) { v = tr.taux; src = 'datagouv'; }
       }
     } else cat = st.cat;
     if (v == null) {
@@ -169,7 +170,7 @@
       v = F.seuil(tri, cat, d);
       if (v == null) return { erreur: 'Aucun seuil publié pour cette catégorie à cette date.', cat: cat };
     }
-    return { cat: cat, seuil: v, tri: tri, src: src, lienJo: entree && entree.lienJo, date: d, entree: entree };
+    return { cat: cat, seuil: v, tri: tri, src: src, lienJo: F.lienJo(tri, entree), date: d, entree: entree };
   }
 
   function lienResultat() {
@@ -227,13 +228,13 @@
           '<td class="num" data-l="Taux effectif moyen">' + pct(t.tem ? t.tem[c.id] : null) + '</td>' +
           '<td class="num ' + (d > 0 ? 'edct-up' : d < 0 ? 'edct-down' : '') + '" data-l="Sur un trimestre">' + varTxt + '</td></tr>';
       }).join('');
-      var jo = F.entreeDatagouv(DGE, t.debut);
+      var jo = F.lienJo(t, F.entreeDatagouv(DGE, t.debut));
       mSeuils.innerHTML = '<div class="edct-tabs" role="group" aria-label="Type de prêt">' + U.groupes.map(function (x) {
         return '<button type="button" class="edct-pill dark" data-g="' + x.id + '" aria-pressed="' + (x.id === g) + '">' + esc({ dci: 'Prêts DCI aux particuliers', conso: 'Crédit à la consommation', pm: 'Personnes morales', pro: 'Professionnels' }[x.id] || x.libelle) + '</button>';
       }).join('') + '</div><div class="edct-scroll"><table class="edct-t stack"><caption style="text-align:left;font-weight:700;color:#111E35;padding:0 0 10px">' + esc(grp.libelle) + ' : ' + esc(t.libelle) + '</caption>' +
         '<thead><tr><th scope="col" style="width:46%">Catégorie</th><th scope="col" class="num" style="width:18%">Seuil de l\'usure</th><th scope="col" class="num" style="width:18%">Taux effectif moyen</th><th scope="col" class="num" style="width:18%">Sur un trimestre</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<p class="edct-note">' + esc(grp.note || '') + ' ' + (t.note ? esc(t.note) + ' ' : '') + 'Sources : ' +
-        (jo && jo.lienJo && jo.date === t.debut ? '<a href="' + esc(jo.lienJo) + '" target="_blank" rel="noopener">avis au Journal officiel</a>, ' : 'avis au Journal officiel, ') +
+        (jo ? '<a href="' + esc(jo) + '" target="_blank" rel="noopener">avis au Journal officiel</a>, ' : 'avis au Journal officiel, ') +
         '<a href="' + esc(t.source) + '" target="_blank" rel="noopener">Banque de France</a> et <a href="' + DG_PAGE + '" target="_blank" rel="noopener">data.gouv.fr</a>.</p>';
       mSeuils.querySelectorAll('[data-g]').forEach(function (b) { b.addEventListener('click', function () { g = b.getAttribute('data-g'); draw(); }); });
     }
