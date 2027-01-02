@@ -1,7 +1,7 @@
 {
-  "maj": "2026-12-15",
+  "maj": "2026-12-29",
   "source": "Banque de France, tableaux trimestriels des taux d'usure (avis publiés au Journal officiel)",
-  "page_source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4",
+  "page_source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours",
   "groupes": [
     {"id": "dci", "libelle": "Prêts aux particuliers relevant de l'article L. 313-1 du Code de la consommation (DCI)", "note": "Inclut les prêts pour travaux de plus de 75 000 € (plus de 100 000 € à compter du 20 novembre 2026)."},
     {"id": "conso", "libelle": "Crédits à la consommation", "note": "Crédits de trésorerie aux ménages et prêts pour travaux jusqu'à 75 000 € (jusqu'à 100 000 € à compter du 20 novembre 2026)."},
@@ -27,6 +27,19 @@
     {"id": "pro_decouvert", "groupe": "pro", "libelle": "Découverts en compte"}
   ],
   "trimestres": [
+    {
+      "id": "2027T1", "libelle": "1er trimestre 2027", "debut": "2027-01-01", "fin": "2027-03-31", "publication": "2026-12-27",
+      "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours",
+      "jo": "https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348761",
+      "seuils": {"dci_fixe_10": 4.13, "dci_fixe_20": 4.73, "dci_fixe_20plus": 5.53, "dci_variable": 5.76, "dci_relais": 6.64,
+        "conso_3000": 23.84, "conso_6000": 15.73, "conso_plus6000": 8.63, "conso_loa": 11.68,
+        "pm_fixe_2_10": 6.29, "pm_fixe_10_20": 6.09, "pm_fixe_20plus": 5.99, "pm_variable": 6.47, "pm_decouvert": 19.24, "pm_court": 6.53,
+        "pro_decouvert": 19.24},
+      "tem": {"dci_fixe_10": 3.10, "dci_fixe_20": 3.55, "dci_fixe_20plus": 4.15, "dci_variable": 4.32, "dci_relais": 4.98,
+        "conso_3000": 17.88, "conso_6000": 11.80, "conso_plus6000": 6.47, "conso_loa": 8.76,
+        "pm_fixe_2_10": 4.72, "pm_fixe_10_20": 4.57, "pm_fixe_20plus": 4.49, "pm_variable": 4.85, "pm_decouvert": 14.43, "pm_court": 4.90,
+        "pro_decouvert": 14.43}
+    },
     {
       "id": "2026T4", "libelle": "4e trimestre 2026", "debut": "2026-10-01", "fin": "2026-12-31", "publication": "2026-09-28",
       "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4",
@@ -76,18 +89,6 @@
         "conso_3000": 17.67, "conso_6000": 11.90, "conso_plus6000": 6.50,
         "pm_fixe_2_10": 4.22, "pm_fixe_10_20": 4.30, "pm_fixe_20plus": 4.30, "pm_variable": 4.30, "pm_decouvert": 14.23, "pm_court": 4.62,
         "pro_decouvert": 14.23}
-    },
-    {
-      "id": "2025T4", "libelle": "4e trimestre 2025", "debut": "2025-10-01", "fin": "2025-12-31",
-      "source": "https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2025-q4",
-      "seuils": {"dci_fixe_10": 4.23, "dci_fixe_20": 4.71, "dci_fixe_20plus": 5.09, "dci_variable": 5.25, "dci_relais": 6.21,
-        "conso_3000": 23.49, "conso_6000": 15.71, "conso_plus6000": 8.73,
-        "pm_fixe_2_10": 5.60, "pm_fixe_10_20": 5.76, "pm_fixe_20plus": 5.73, "pm_variable": 5.81, "pm_decouvert": 18.88, "pm_court": 6.28,
-        "pro_decouvert": 18.88},
-      "tem": {"dci_fixe_10": 3.17, "dci_fixe_20": 3.53, "dci_fixe_20plus": 3.82, "dci_variable": 3.94, "dci_relais": 4.66,
-        "conso_3000": 17.62, "conso_6000": 11.78, "conso_plus6000": 6.55,
-        "pm_fixe_2_10": 4.20, "pm_fixe_10_20": 4.32, "pm_fixe_20plus": 4.30, "pm_variable": 4.36, "pm_decouvert": 14.16, "pm_court": 4.71,
-        "pro_decouvert": 14.16}
     }
   ]
 }

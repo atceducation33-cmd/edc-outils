@@ -7,7 +7,7 @@
 - Intention : information (pic de recherche à chaque changement de trimestre)
 - Volumes : Semrush n'a plus d'unités API sur le compte (vérifié le 15 décembre 2026) : niveaux estimés (« est. »). SERP observée avec un moteur non géolocalisé en France.
 - Points bloquants :
-  - Seuils du 1er trimestre 2027 : la Banque de France les publie fin décembre 2026. Les ajouter dans `data/usure.json` et mettre à jour l'En bref, le tableau 1, la réponse du H2 1 et la FAQ 4 le jour de la mise en ligne. Le jeu data.gouv.fr est mis à jour par son auteur : l'outil le relit en direct.
+  - Version du 1er trimestre 2027 : textes à mettre en ligne dans Webflow le 1er janvier 2027, pas avant (les seuils du 4e trimestre 2026 s'appliquent jusqu'au 31 décembre).
   - Mise en ligne du code sur GitHub Pages (dépôt edc-outils) et intégration Webflow : en attente de ton accord.
   - Données : crédit à la consommation et historique depuis 2005 lus en direct dans le jeu data.gouv.fr « Seuils de l'usure » ; prêts DCI, personnes morales et professionnels repris des tableaux de la Banque de France (absents de ce jeu). Le jeu indique encore un plafond de 75 000 € pour le 1er octobre 2026 : l'outil applique 100 000 € à partir du 20 novembre 2026.
   - Longueur : environ 1 450 mots, au-delà des 400 à 700 mots prévus pour un outil (§7), à ta demande du 15 décembre 2026 (« plus de contenu SEO »).
@@ -23,19 +23,19 @@
 
 ## 2. En bref (encadré en tête, extractible)
 - Le [taux d'usure](/glossaire/taux-d-usure) est le [TAEG](/glossaire/taeg) maximal autorisé : le taux effectif moyen du trimestre précédent augmenté d'un tiers ([article L. 314-6 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032303335)).
-- Au 4e trimestre 2026, il atteint 5,40 % pour un prêt [DCI](/glossaire/dci) à taux fixe de 20 ans et plus, et 8,56 % pour un crédit à la consommation de plus de 6 000 €.
+- Au 1er trimestre 2027, il atteint 5,53 % pour un prêt [DCI](/glossaire/dci) à taux fixe de 20 ans et plus, et 8,63 % pour un crédit à la consommation de plus de 6 000 €.
 - Le seuil retenu est celui de la catégorie du prêt en vigueur au moment où le prêt est consenti.
-- Les locations avec option d'achat ont leur propre seuil depuis le 20 novembre 2026 : 10,99 %.
-- Pour un crédit à la consommation de 3 000 € au plus, le seuil de 23,60 % est le plus élevé depuis l'entrée en vigueur des tranches actuelles, en avril 2013.
+- Les locations avec option d'achat ont leur propre seuil depuis le 20 novembre 2026 : 11,68 %.
+- Pour un crédit à la consommation de 3 000 € au plus, le seuil de 23,84 % est le plus élevé depuis l'entrée en vigueur des tranches actuelles, en avril 2013.
 
-Mis à jour le 15 décembre 2026 · Par Laure, Responsable formation
+Mis à jour le 1er janvier 2027 · Par Laure, Responsable formation
 
 ## 3. Plan
 - H1 : Taux d'usure : le seuil en vigueur et la vérification de votre TAEG
 - En bref
 - Bloc outil (Code Embed, voir section 4)
 - H2 : Quel est le taux d'usure en vigueur ?
-  - Tableau 1 : Seuils de l'usure du 4e trimestre 2026, toutes catégories
+  - Tableau 1 : Seuils de l'usure du 1er trimestre 2027, toutes catégories
 - H2 : Comment vérifier qu'un TAEG respecte le taux d'usure ?
   - Tableau 2 : Ce que chaque composante ajoute au TAEG (exemple fictif)
 - H2 : Quels frais entrent dans le TAEG ?
@@ -71,9 +71,9 @@ Les fichiers sont servis par GitHub Pages depuis le dépôt edc-outils (même pr
 
 ## Quel est le taux d'usure en vigueur ?
 
-Du 1er octobre au 31 décembre 2026, le seuil va de 4,09 % pour un prêt DCI à taux fixe de moins de 10 ans à 23,60 % pour un crédit à la consommation de 3 000 € au plus. Le tableau 1 reprend les 16 catégories publiées par la Banque de France, avec leur variation sur un trimestre.
+Du 1er janvier au 31 mars 2027, le seuil va de 4,13 % pour un prêt DCI à taux fixe de moins de 10 ans à 23,84 % pour un crédit à la consommation de 3 000 € au plus. Le tableau 1 reprend les 16 catégories publiées par la Banque de France, avec leur variation sur un trimestre.
 
-Trois critères fixent la catégorie : la nature du prêt (DCI, crédit à la consommation, prêt à une personne morale), sa durée et son type de taux pour un prêt DCI, son montant pour un crédit à la consommation. Les seuils du 1er trimestre 2027 s'appliqueront à partir du 1er janvier 2027 : la page est mise à jour à chaque trimestre.
+Trois critères fixent la catégorie : la nature du prêt (DCI, crédit à la consommation, prêt à une personne morale), sa durée et son type de taux pour un prêt DCI, son montant pour un crédit à la consommation. Les seuils du 2e trimestre 2027 s'appliqueront à partir du 1er avril 2027 : la page est mise à jour à chaque trimestre.
 
 [Bloc outil #edc-usure-seuils : le tableau 1 statique est placé dans le bloc ; le script le remplace par la version à onglets.]
 
@@ -89,7 +89,7 @@ Comparez le TAEG de l'offre au seuil de sa catégorie en vigueur à la date où 
 2. Saisissez la date de l'offre et le TAEG, ou estimez le TAEG à partir du capital, du taux, de l'assurance et des frais.
 3. Lisez le verdict : marge ou dépassement en points, catégorie retenue et lien vers l'avis au Journal officiel.
 
-**Exemple fictif.** Un prêt DCI de 250 000 € sur 25 ans à 3,60 %, avec une assurance de 0,30 % du capital par an et 3 000 € de frais de dossier et de garantie, coûte 1 327,51 € par mois, assurance comprise. Son TAEG atteint 4,25 % : il reste sous le seuil de 5,40 %, avec une marge de 1,15 point. Le tableau 2 montre ce que chaque composante ajoute au taux nominal. Même sans frais, le TAEG dépasse le taux nominal, car il est calculé de façon actuarielle ([article R. 314-3 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032807608)).
+**Exemple fictif.** Un prêt DCI de 250 000 € sur 25 ans à 3,60 %, avec une assurance de 0,30 % du capital par an et 3 000 € de frais de dossier et de garantie, coûte 1 327,51 € par mois, assurance comprise. Son TAEG atteint 4,25 % : il reste sous le seuil de 5,53 %, avec une marge de 1,28 point. Le tableau 2 montre ce que chaque composante ajoute au taux nominal. Même sans frais, le TAEG dépasse le taux nominal, car il est calculé de façon actuarielle ([article R. 314-3 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032807608)).
 
 [Tableau 2 : voir section 5]
 
@@ -101,15 +101,15 @@ Pour un courtier, la conséquence est directe : sa [rémunération](/glossaire/
 
 ## Comment le taux d'usure est-il calculé ?
 
-Chaque trimestre, la Banque de France relève le taux effectif moyen pratiqué par les prêteurs dans chaque catégorie de prêt. Le seuil du trimestre suivant est égal à ce taux moyen augmenté d'un tiers. Exemple : 4,05 % au 3e trimestre 2026 donne 5,40 % au 4e trimestre.
+Chaque trimestre, la Banque de France relève le taux effectif moyen pratiqué par les prêteurs dans chaque catégorie de prêt. Le seuil du trimestre suivant est égal à ce taux moyen augmenté d'un tiers. Exemple : 4,15 % au 4e trimestre 2026 donne 5,53 % au 1er trimestre 2027.
 
-Le calcul se fait catégorie par catégorie, et les seuils sont publiés au Journal officiel à la fin du trimestre qui précède leur entrée en vigueur. Côté prêts DCI, le seuil des prêts à taux fixe de 20 ans et plus a progressé à chaque trimestre depuis fin 2025 : 5,09 %, 5,13 %, 5,19 %, 5,29 %, puis 5,40 %.
+Le calcul se fait catégorie par catégorie, et les seuils sont publiés au Journal officiel à la fin du trimestre qui précède leur entrée en vigueur. Côté prêts DCI, le seuil des prêts à taux fixe de 20 ans et plus a progressé à chaque trimestre depuis fin 2025 : 5,09 %, 5,13 %, 5,19 %, 5,29 %, 5,40 %, puis 5,53 %.
 
 ## Comment le taux d'usure a-t-il évolué depuis 2005 ?
 
-Pour un crédit à la consommation de plus de 6 000 €, le seuil est passé de 11,48 % en avril 2013 à 4,93 % de janvier à septembre 2022, puis il est remonté à 8,56 % en octobre 2026. Pour 3 000 € au plus, il atteint 23,60 %, son plus haut niveau depuis avril 2013.
+Pour un crédit à la consommation de plus de 6 000 €, le seuil est passé de 11,48 % en avril 2013 à 4,93 % de janvier à septembre 2022, puis il est remonté à 8,63 % en janvier 2027. Pour 3 000 € au plus, il atteint 23,84 %, son plus haut niveau depuis avril 2013.
 
-Entre plus de 3 000 € et 6 000 €, le seuil a suivi la même courbe : 16,25 % en avril 2013, 9,80 % en janvier 2022 et 15,76 % en octobre 2026. Le graphique de l'outil trace les 3 tranches depuis avril 2013, date de leur entrée en vigueur, et le tableau complet remonte au 1er janvier 2005. De février à décembre 2023, les seuils ont été révisés chaque mois ; le rythme trimestriel a repris le 1er janvier 2024. Ces données proviennent du jeu [« Seuils de l'usure »](https://www.data.gouv.fr/datasets/seuils-de-lusure) publié sur data.gouv.fr.
+Entre plus de 3 000 € et 6 000 €, le seuil a suivi la même courbe : 16,25 % en avril 2013, 9,80 % en janvier 2022 et 15,73 % en janvier 2027. Le graphique de l'outil trace les 3 tranches depuis avril 2013, date de leur entrée en vigueur, et le tableau complet remonte au 1er janvier 2005. De février à décembre 2023, les seuils ont été révisés chaque mois ; le rythme trimestriel a repris le 1er janvier 2024. Ces données proviennent du jeu [« Seuils de l'usure »](https://www.data.gouv.fr/datasets/seuils-de-lusure) publié sur data.gouv.fr.
 
 [Bloc outil #edc-usure-histo : le tableau 3 statique est placé dans le bloc ; le script le remplace par le graphique et le tableau complet.]
 
@@ -119,7 +119,7 @@ Entre plus de 3 000 € et 6 000 €, le seuil a suivi la même courbe : 16
 
 L'offre ne peut pas être émise à ces conditions. Les leviers portent sur les composantes du TAEG : frais de dossier et de garantie, assurance emprunteur, taux nominal. Une autre durée peut changer la catégorie du prêt, donc le seuil. Le seuil du trimestre suivant peut aussi évoluer.
 
-**Exemple fictif.** Le prêt de 250 000 € de l'exemple, remboursé sur 19 ans, relève de la catégorie « 10 ans à moins de 20 ans », dont le seuil est de 4,68 %. Avec les mêmes taux et frais, son TAEG est de 4,31 % : la marge tombe à 0,37 point. Sur 20 ans, le TAEG de 4,30 % se compare au seuil de 5,40 %, soit une marge de 1,10 point.
+**Exemple fictif.** Le prêt de 250 000 € de l'exemple, remboursé sur 19 ans, relève de la catégorie « 10 ans à moins de 20 ans », dont le seuil est de 4,73 %. Avec les mêmes taux et frais, son TAEG est de 4,31 % : la marge tombe à 0,42 point. Sur 20 ans, le TAEG de 4,30 % se compare au seuil de 5,53 %, soit une marge de 1,23 point.
 
 Ce contrôle s'ajoute aux règles du [HCSF](/glossaire/hcsf) et à l'[évaluation de la solvabilité](/glossaire/evaluation-solvabilite) : testez-les ensemble avec le [simulateur de capacité d'emprunt HCSF](/outils/capacite-emprunt-hcsf).
 
@@ -144,38 +144,39 @@ Le texte pénal ne vise donc pas seulement le prêteur : un [IOBSP](/glossaire/
 - [Article R. 314-5 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032807612)
 - [Article L. 341-48 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032302966)
 - [Article L. 341-50 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032302978)
+- [Avis relatif à l'usure, seuils applicables au 1er janvier 2027 (Journal officiel du 27 décembre 2026)](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348761)
 - [Banque de France, taux d'usure du 4e trimestre 2026](https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4)
 - [Banque de France, taux d'usure des 3e, 2e et 1er trimestres 2026 et du 4e trimestre 2025](https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q3)
 - [data.gouv.fr, jeu de données « Seuils de l'usure »](https://www.data.gouv.fr/datasets/seuils-de-lusure)
 - [economie.gouv.fr, Le taux d'usure](https://www.economie.gouv.fr/particuliers/taux-usure)
 
 ## 5. Tableau(x)
-**Tableau 1. Seuils de l'usure du 4e trimestre 2026, toutes catégories**
+**Tableau 1. Seuils de l'usure du 1er trimestre 2027, toutes catégories**
 
-| Catégorie | Seuil de l'usure | Taux effectif moyen du 3e trimestre 2026 | Variation sur un trimestre |
+| Catégorie | Seuil de l'usure | Taux effectif moyen du 4e trimestre 2026 | Variation sur un trimestre |
 |---|---|---|---|
 | **Prêts DCI aux particuliers** | | | |
-| Taux fixe, durée inférieure à 10 ans | 4,09 % | 3,07 % | +0,02 point |
-| Taux fixe, de 10 ans à moins de 20 ans | 4,68 % | 3,51 % | +0,11 point |
-| Taux fixe, 20 ans et plus | 5,40 % | 4,05 % | +0,11 point |
-| Taux variable | 5,52 % | 4,14 % | +0,24 point |
-| Prêts relais | 6,49 % | 4,87 % | +0,10 point |
+| Taux fixe, durée inférieure à 10 ans | 4,13 % | 3,10 % | +0,04 point |
+| Taux fixe, de 10 ans à moins de 20 ans | 4,73 % | 3,55 % | +0,05 point |
+| Taux fixe, 20 ans et plus | 5,53 % | 4,15 % | +0,13 point |
+| Taux variable | 5,76 % | 4,32 % | +0,24 point |
+| Prêts relais | 6,64 % | 4,98 % | +0,15 point |
 | **Crédit à la consommation** | | | |
-| 3 000 € au plus | 23,60 % | 17,70 % | +0,07 point |
-| De plus de 3 000 € à 6 000 € | 15,76 % | 11,82 % | +0,09 point |
-| Plus de 6 000 € | 8,56 % | 6,42 % | stable |
-| Locations avec option d'achat (depuis le 20 novembre 2026) | 10,99 % | 8,24 % | nouvelle catégorie |
+| 3 000 € au plus | 23,84 % | 17,88 % | +0,24 point |
+| De plus de 3 000 € à 6 000 € | 15,73 % | 11,80 % | −0,03 point |
+| Plus de 6 000 € | 8,63 % | 6,47 % | +0,07 point |
+| Locations avec option d'achat (depuis le 20 novembre 2026) | 11,68 % | 8,76 % | +0,69 point |
 | **Personnes morales sans activité professionnelle** | | | |
-| Taux fixe, de 2 ans à moins de 10 ans | 5,96 % | 4,47 % | +0,20 point |
-| Taux fixe, de 10 ans à moins de 20 ans | 5,93 % | 4,45 % | +0,21 point |
-| Taux fixe, 20 ans et plus | 5,83 % | 4,37 % | +0,10 point |
-| Taux variable, durée initiale supérieure à 2 ans | 6,17 % | 4,63 % | +0,37 point |
-| Découverts en compte | 19,08 % | 14,31 % | +0,08 point |
-| Autres prêts, durée initiale de 2 ans au plus | 6,79 % | 5,09 % | +0,50 point |
+| Taux fixe, de 2 ans à moins de 10 ans | 6,29 % | 4,72 % | +0,33 point |
+| Taux fixe, de 10 ans à moins de 20 ans | 6,09 % | 4,57 % | +0,16 point |
+| Taux fixe, 20 ans et plus | 5,99 % | 4,49 % | +0,16 point |
+| Taux variable, durée initiale supérieure à 2 ans | 6,47 % | 4,85 % | +0,30 point |
+| Découverts en compte | 19,24 % | 14,43 % | +0,16 point |
+| Autres prêts, durée initiale de 2 ans au plus | 6,53 % | 4,90 % | −0,26 point |
 | **Professionnels et entreprises** | | | |
-| Découverts en compte | 19,08 % | 14,31 % | +0,08 point |
+| Découverts en compte | 19,24 % | 14,43 % | +0,16 point |
 
-Source : [Banque de France, taux d'usure du 4e trimestre 2026](https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4) (tableau mis en ligne le 28 septembre 2026) et [3e trimestre 2026](https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q3), vérifiés le 15 décembre 2026. Prêts DCI : inclut les prêts pour travaux de plus de 100 000 € depuis le 20 novembre 2026 (75 000 € auparavant). Professionnels et entreprises : le tableau ne fixe un seuil que pour les découverts en compte.
+Source : [avis au Journal officiel du 27 décembre 2026](https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348761) et [Banque de France, taux d'usure du 4e trimestre 2026](https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4), vérifiés le 29 décembre 2026. Prêts DCI : inclut les prêts pour travaux de plus de 100 000 € depuis le 20 novembre 2026 (75 000 € auparavant). Professionnels et entreprises : le tableau ne fixe un seuil que pour les découverts en compte.
 
 **Tableau 2. Ce que chaque composante ajoute au TAEG (exemple fictif)**
 
@@ -185,7 +186,7 @@ Source : [Banque de France, taux d'usure du 4e trimestre 2026](https://www.banq
 | Intérêts et assurance de 0,30 % du capital par an | 1 327,51 € | 4,13 % |
 | Intérêts, assurance et 3 000 € de frais de dossier et de garantie | 1 327,51 € | 4,25 % |
 
-Source : calcul de L'École des courtiers avec le vérificateur de l'outil, méthode actuarielle de l'[article R. 314-3 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032807608), le 15 décembre 2026. Prêt de 250 000 € ; seuil applicable au 4e trimestre 2026 : 5,40 %.
+Source : calcul de L'École des courtiers avec le vérificateur de l'outil, méthode actuarielle de l'[article R. 314-3 du Code de la consommation](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032807608), le 15 décembre 2026. Prêt de 250 000 € ; seuil applicable au 1er trimestre 2027 : 5,53 %.
 
 **Tableau 3. Seuils de l'usure du crédit à la consommation depuis 2014**
 
@@ -204,7 +205,7 @@ Source : calcul de L'École des courtiers avec le vérificateur de l'outil, mé
 | 1er janvier 2024 | 22,00 % | 12,93 % | 7,35 % |
 | 1er janvier 2025 | 22,93 % | 15,16 % | 8,51 % |
 | 1er janvier 2026 | 23,56 % | 15,87 % | 8,67 % |
-| 1er octobre 2026 | 23,60 % | 15,76 % | 8,56 % |
+| 1er janvier 2027 | 23,84 % | 15,73 % | 8,63 % |
 
 Source : jeu de données [« Seuils de l'usure »](https://www.data.gouv.fr/datasets/seuils-de-lusure), data.gouv.fr (fichier seuils.json, toutes les dates d'effet depuis le 1er janvier 2005), vérifié le 15 décembre 2026. L'outil affiche l'historique complet, trimestre par trimestre, avec le lien vers l'avis au Journal officiel de chaque date.
 
@@ -219,7 +220,7 @@ Chaque trimestre civil : au 1er janvier, au 1er avril, au 1er juillet et au 1er
 Tout dépend du montant emprunté. Depuis le 20 novembre 2026, un prêt pour travaux de plus de 100 000 € suit les seuils des prêts DCI ; en dessous, ceux du crédit à la consommation. Avant cette date, le palier était de 75 000 €.
 
 **Le taux d'usure concerne-t-il les prêts aux professionnels ?**
-En partie. Pour les personnes qui empruntent pour leur activité professionnelle, le tableau de la Banque de France ne fixe un seuil que pour les découverts en compte : 19,08 % au 4e trimestre 2026. Les personnes morales sans activité professionnelle ont leurs propres catégories.
+En partie. Pour les personnes qui empruntent pour leur activité professionnelle, le tableau de la Banque de France ne fixe un seuil que pour les découverts en compte : 19,24 % au 1er trimestre 2027. Les personnes morales sans activité professionnelle ont leurs propres catégories.
 
 **Où trouver la source officielle des seuils ?**
 Au Journal officiel et sur le site de la Banque de France, qui publie chaque trimestre le tableau des taux d'usure. L'outil reprend ces tableaux sur 5 trimestres, lit le jeu « Seuils de l'usure » de data.gouv.fr pour le crédit à la consommation depuis 2005 et renvoie vers l'avis au Journal officiel de chaque date.
@@ -236,6 +237,7 @@ Sous la FAQ 3, ajouter le lien : « Le détail des changements du 20 novembre 
 | 5 | Article R. 314-5 du Code de la consommation | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032807612 | Taxes et frais d'acte notarié liés à l'acquisition exclus du TAEG | 15 décembre 2026 |
 | 6 | Article L. 341-48 du Code de la consommation | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032302966 | Sanction civile : imputation de plein droit des perceptions excessives sur les intérêts normaux échus, puis sur le capital | 15 décembre 2026 |
 | 7 | Article L. 341-50 du Code de la consommation | https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032302978 | Sanction pénale : 2 ans d'emprisonnement et 300 000 € d'amende, y compris pour qui apporte son concours à l'obtention ou à l'octroi d'un prêt usuraire | 15 décembre 2026 |
+| 8 bis | Avis relatif à l'usure, Journal officiel du 27 décembre 2026 | https://www.legifrance.gouv.fr/jorf/id/JORFTEXT000055348761 | 16 seuils applicables au 1er janvier 2027 et taux effectifs moyens | 29 décembre 2026 |
 | 8 | Banque de France, taux d'usure du 4e trimestre 2026 | https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q4 | Seuils et taux effectifs moyens, mise en ligne le 28 septembre 2026, seuil des locations avec option d'achat au 20 novembre 2026, palier de 75 000 € puis 100 000 €, découverts des professionnels | 15 décembre 2026 |
 | 9 | Banque de France, taux d'usure des 3e, 2e et 1er trimestres 2026 et du 4e trimestre 2025 | https://www.banque-france.fr/fr/statistiques/taux-et-cours/taux-dusure-2026-q3 | Variation sur un trimestre et évolution des seuils DCI sur 5 trimestres (pages -2026-q3, -2026-q2, -2026-q1, -2025-q4) | 15 décembre 2026 |
 | 10 | data.gouv.fr, jeu de données « Seuils de l'usure » | https://www.data.gouv.fr/datasets/seuils-de-lusure | Seuils du crédit à la consommation à chaque date d'effet depuis le 1er janvier 2005, tranches actuelles depuis avril 2013, révisions mensuelles de février à décembre 2023, liens vers les avis au Journal officiel | 15 décembre 2026 |
@@ -284,7 +286,7 @@ Sous la FAQ 3, ajouter le lien : « Le détail des changements du 20 novembre 
       "description": "Taux d'usure en vigueur par catégorie, historique depuis 2005 et vérification gratuite d'un TAEG à la date du prêt, d'après la Banque de France.",
       "inLanguage": "fr-FR",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-15",
+      "dateModified": "2027-01-01",
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "https://www.ecoledescourtiers.fr/outils/taux-usure"
@@ -379,7 +381,7 @@ Sous la FAQ 3, ajouter le lien : « Le détail des changements du 20 novembre 
           "name": "Le taux d'usure concerne-t-il les prêts aux professionnels ?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "En partie. Pour les personnes qui empruntent pour leur activité professionnelle, le tableau de la Banque de France ne fixe un seuil que pour les découverts en compte : 19,08 % au 4e trimestre 2026. Les personnes morales sans activité professionnelle ont leurs propres catégories."
+            "text": "En partie. Pour les personnes qui empruntent pour leur activité professionnelle, le tableau de la Banque de France ne fixe un seuil que pour les découverts en compte : 19,24 % au 1er trimestre 2027. Les personnes morales sans activité professionnelle ont leurs propres catégories."
           }
         },
         {

@@ -45,14 +45,15 @@ t('chaque seuil = taux effectif moyen + un tiers (arrondi BdF)', () => {
   U.trimestres.forEach(tr => Object.keys(tr.seuils).forEach(k => near(tr.seuils[k], tr.tem[k] * 4 / 3, 0.011, `${tr.id} ${k}`)));
 });
 t('toutes les catégories sont renseignées (LOA à partir du T4 2026)', () => {
-  U.trimestres.forEach(tr => U.categories.forEach(c => { if (c.id !== 'conso_loa' || tr.id === '2026T4') assert.ok(typeof tr.seuils[c.id] === 'number', `${tr.id} ${c.id}`); }));
+  U.trimestres.forEach(tr => U.categories.forEach(c => { if (c.id !== 'conso_loa' || tr.debut >= '2026-10-01') assert.ok(typeof tr.seuils[c.id] === 'number', `${tr.id} ${c.id}`); }));
 });
 t('trimestre en vigueur à une date', () => {
   assert.equal(F.trimestrePourDate(U.trimestres, '2026-12-15').id, '2026T4'); assert.equal(F.trimestrePourDate(U.trimestres, '2026-07-01').id, '2026T3');
+  assert.equal(F.trimestrePourDate(U.trimestres, '2026-12-31').id, '2026T4'); assert.equal(F.trimestrePourDate(U.trimestres, '2027-01-01').id, '2027T1');
   assert.equal(F.trimestrePourDate(U.trimestres, '2025-01-01'), null);
 });
 t('date d\'effet propre (LOA au 20 novembre 2026)', () => {
-  const tr = U.trimestres[0]; assert.equal(F.seuil(tr, 'conso_loa', '2026-11-19'), null); assert.equal(F.seuil(tr, 'conso_loa', '2026-11-20'), 10.99);
+  const tr = U.trimestres.find(x => x.id === '2026T4'); assert.equal(F.seuil(tr, 'conso_loa', '2026-11-19'), null); assert.equal(F.seuil(tr, 'conso_loa', '2026-11-20'), 10.99);
 });
 
 // Simulateur HCSF
@@ -105,8 +106,12 @@ t('data.gouv : seuil par montant', () => {
   assert.equal(F.seuilConsoDatagouv(F.entreeDatagouv(DG, '2026-11-01'), 90000, F.plafondConso('2026-11-01')), null);
   assert.equal(F.seuilConsoDatagouv(F.entreeDatagouv(DG, '2010-06-15'), 5000), null);
 });
+t('avis au Journal officiel : jamais celui d\'un trimestre antérieur', () => {
+  const t1 = U.trimestres.find(x => x.id === '2027T1'), t4 = U.trimestres.find(x => x.id === '2026T4'), e = { date: '2026-10-01', lienJo: 'jo-octobre' };
+  assert.equal(F.lienJo(t1, e), t1.jo); assert.equal(F.lienJo(t4, e), 'jo-octobre'); assert.equal(F.lienJo({ debut: '2027-04-01' }, e), null); assert.equal(F.lienJo(null, e), 'jo-octobre'); assert.equal(F.lienJo(t4, null), null);
+});
 t('data.gouv et Banque de France concordent au 4e trimestre 2026', () => {
-  const e = F.entreeDatagouv(DG, '2026-10-01'), tr = U.trimestres[0];
+  const e = F.entreeDatagouv(DG, '2026-10-01'), tr = U.trimestres.find(x => x.id === '2026T4');
   assert.deepEqual(e.seuils.map(s => s.taux), [tr.seuils.conso_3000, tr.seuils.conso_6000, tr.seuils.conso_plus6000]);
 });
 t('catastrophes naturelles : délai de déclaration de 30 jours', () => {
